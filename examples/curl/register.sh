@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "${ALLOW_MUTATION:-}" == yes ]] || { echo "Set ALLOW_MUTATION=yes only after verifying test mode"; exit 1; }
+curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
+  --data-urlencode 'endpoint=domains' \
+  --data-urlencode 'action=register' \
+  --data-urlencode 'domain=ytttbetguys.co.za' \
+  --data-urlencode 'years=1' \
+  --data-urlencode 'testmode=true' \
+  --data-urlencode 'contacts[admin][firstname]=John' \
+  --data-urlencode 'contacts[admin][lastname]=Doe' \
+  --data-urlencode 'contacts[admin][company]=Example Inc.' \
+  --data-urlencode 'contacts[admin][address1]=123 Main Street' \
+  --data-urlencode 'contacts[admin][address2]=Suite 400' \
+  --data-urlencode 'contacts[admin][suburb]=Mamelodi' \
+  --data-urlencode 'contacts[admin][city]=Pretoria' \
+  --data-urlencode 'contacts[admin][state]=Gauteng' \
+  --data-urlencode 'contacts[admin][zip]=0122' \
+  --data-urlencode 'contacts[admin][country]=za' \
+  --data-urlencode 'contacts[admin][email]=john.doe@example.com' \
+  --data-urlencode 'contacts[admin][phone]=+27000000000' \
+  --data-urlencode 'contacts[admin][fax]=' \
+  --data-urlencode 'contacts[billing][firstname]=John' \
+  --data-urlencode 'contacts[billing][lastname]=Doe' \
+  --data-urlencode 'contacts[billing][company]=Example Inc.' \
+  --data-urlencode 'contacts[billing][address1]=123 Main Street' \
+  --data-urlencode 'contacts[billing][address2]=Suite 400' \
+  --data-urlencode 'contacts[billing][suburb]=Mamelodi' \
+  --data-urlencode 'contacts[billing][city]=Pretoria' \
+  --data-urlencode 'contacts[billing][state]=Gauteng' \
+  --data-urlencode 'contacts[billing][zip]=0122' \
+  --data-urlencode 'contacts[billing][country]=za' \
+  --data-urlencode 'contacts[billing][email]=john.doe@example.com' \
+  --data-urlencode 'contacts[billing][phone]=+27000000000' \
+  --data-urlencode 'contacts[billing][fax]=' \
+  --data-urlencode 'contacts[registrant][firstname]=John' \
+  --data-urlencode 'contacts[registrant][lastname]=Doe' \
+  --data-urlencode 'contacts[registrant][company]=Example Inc.' \
+  --data-urlencode 'contacts[registrant][address1]=123 Main Street' \
+  --data-urlencode 'contacts[registrant][address2]=Suite 400' \
+  --data-urlencode 'contacts[registrant][suburb]=Mamelodi' \
+  --data-urlencode 'contacts[registrant][city]=Pretoria' \
+  --data-urlencode 'contacts[registrant][state]=Gauteng' \
+  --data-urlencode 'contacts[registrant][zip]=0122' \
+  --data-urlencode 'contacts[registrant][country]=za' \
+  --data-urlencode 'contacts[registrant][email]=john.doe@example.com' \
+  --data-urlencode 'contacts[registrant][phone]=+27000000000' \
+  --data-urlencode 'contacts[registrant][fax]=' \
+  --data-urlencode 'contacts[tech][firstname]=John' \
+  --data-urlencode 'contacts[tech][lastname]=Doe' \
+  --data-urlencode 'contacts[tech][company]=Example Inc.' \
+  --data-urlencode 'contacts[tech][address1]=123 Main Street' \
+  --data-urlencode 'contacts[tech][address2]=Suite 400' \
+  --data-urlencode 'contacts[tech][suburb]=Mamelodi' \
+  --data-urlencode 'contacts[tech][city]=Pretoria' \
+  --data-urlencode 'contacts[tech][state]=Gauteng' \
+  --data-urlencode 'contacts[tech][zip]=0122' \
+  --data-urlencode 'contacts[tech][country]=za' \
+  --data-urlencode 'contacts[tech][email]=john.doe@example.com' \
+  --data-urlencode 'contacts[tech][phone]=+27000000000' \
+  --data-urlencode 'contacts[tech][fax]=' \
+  https://api.proactiveisp.com/

@@ -1,1 +1,36 @@
-# upstreamos
+# UpstreamOS API
+
+Developer reference for the UpstreamOS platform.
+
+## Getting started
+
+- [Authentication and requests](docs/authentication.md)
+- [Response and error handling](docs/responses.md)
+- [PHP examples](examples/php/)
+- [cURL examples](examples/curl/)
+
+## Endpoints
+
+| Endpoint | Reference status |
+|---|---|
+| [account](docs/account.md) | Pending API details |
+| [wallet](docs/wallet.md) | Pending API details |
+| [vouchers](docs/vouchers.md) | Pending API details |
+| [domains](docs/domains.md) | Initial reference available |
+| [network](docs/network.md) | Pending API details |
+| [services](docs/services.md) | Pending API details |
+| [orders](docs/orders.md) | Pending API details |
+| [leads](docs/leads.md) | Pending API details |
+
+## Quick start
+
+```bash
+curl --user "$UPSTREAMOS_USERNAME:$UPSTREAMOS_PASSWORD" \
+  --data-urlencode "endpoint=domains" \
+  --data-urlencode "action=search" \
+  --data-urlencode "testmode=true" \
+  --data-urlencode "domain=example.co.za" \
+  https://api.proactiveisp.com/
+```
+
+Use environment variables for credentials. Never commit secrets. Test-mode behavior for mutations must be confirmed before running them.
