@@ -24,6 +24,27 @@ Developer reference for the UpstreamOS platform.
 
 ## Quick start
 
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "search",
+  "testmode": true,
+  "domain": "example.co.za"
+}
+```
+
+### Key=value payload
+
+```text
+endpoint=domains&action=search&testmode=true&domain=example.co.za
+```
+
+JSON is a documentation representation; send URL-encoded form data as shown below.
+
+### cURL
+
 ```bash
 curl --user "$UPSTREAMOS_USERNAME:$UPSTREAMOS_PASSWORD" \
   --data-urlencode "endpoint=domains" \
@@ -34,3 +55,5 @@ curl --user "$UPSTREAMOS_USERNAME:$UPSTREAMOS_PASSWORD" \
 ```
 
 Use environment variables for credentials. Never commit secrets. Test-mode behavior for mutations must be confirmed before running them.
+
+The Domains reference includes search, multi-SLD search, registration, renewal, nameserver updates, deletion, pricing and transfers.

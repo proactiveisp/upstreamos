@@ -1,6 +1,6 @@
 # Domains API
 
-Endpoint: `domains`. All requests below use POST form encoding and [Basic authentication](authentication.md). Examples are supplied API responses, not live tests. Prices are illustrative, not guaranteed current.
+Endpoint: `domains`. All requests below use POST form encoding and [Basic authentication](authentication.md). Examples are supplied API responses, not live tests. Prices are illustrative, not guaranteed current. JSON payloads describe request data; raw JSON request bodies are not confirmed supported. Send the corresponding URL-encoded key=value payload. Serialize boolean testmode values as literal `true` or `false` to match the examples, not PHP’s default boolean conversion. Numeric flags are retained where supplied.
 
 ## Single domain search
 
@@ -13,7 +13,18 @@ Action: `search`.
 | `testmode` | `false` |
 | `domain` | `xiigroupp.co.za` |
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "search",
+  "testmode": false,
+  "domain": "xiigroupp.co.za"
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=search&testmode=false&domain=xiigroupp.co.za
@@ -58,7 +69,19 @@ Action: `search`.
 | `sld` | `xiigroupp,texaus` |
 | `tld` | `co.za` |
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "search",
+  "testmode": true,
+  "sld": "xiigroupp,texaus",
+  "tld": "co.za"
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=search&testmode=true&sld=xiigroupp%2Ctexaus&tld=co.za
@@ -119,7 +142,20 @@ Action: `nameservers`.
 
 **Caution:** This operation may change registry state or incur charges. Confirm test-mode behavior before executing.
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "nameservers",
+  "domain": "creditpay.co.za",
+  "ns1": "ns1.cpns.host",
+  "ns2": "ns2.cpns.zone",
+  "testmode": 0
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=nameservers&domain=creditpay.co.za&ns1=ns1.cpns.host&ns2=ns2.cpns.zone&testmode=0
@@ -153,7 +189,18 @@ Action: `delete`.
 
 **Caution:** This operation may change registry state or incur charges. Confirm test-mode behavior before executing.
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "delete",
+  "domain": "ytttbetguys.co.za",
+  "testmode": true
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=delete&domain=ytttbetguys.co.za&testmode=true
@@ -193,7 +240,81 @@ Contact roles: `admin`, `billing`, `registrant`, `tech`. Each role uses the foll
 
 **Caution:** This operation may change registry state or incur charges. Confirm test-mode behavior before executing.
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "register",
+  "domain": "ytttbetguys.co.za",
+  "years": 1,
+  "testmode": true,
+  "contacts": {
+    "admin": {
+      "firstname": "John",
+      "lastname": "Doe",
+      "company": "Example Inc.",
+      "address1": "123 Main Street",
+      "address2": "Suite 400",
+      "suburb": "Mamelodi",
+      "city": "Pretoria",
+      "state": "Gauteng",
+      "zip": "0122",
+      "country": "za",
+      "email": "john.doe@example.com",
+      "phone": "+27000000000",
+      "fax": ""
+    },
+    "billing": {
+      "firstname": "John",
+      "lastname": "Doe",
+      "company": "Example Inc.",
+      "address1": "123 Main Street",
+      "address2": "Suite 400",
+      "suburb": "Mamelodi",
+      "city": "Pretoria",
+      "state": "Gauteng",
+      "zip": "0122",
+      "country": "za",
+      "email": "john.doe@example.com",
+      "phone": "+27000000000",
+      "fax": ""
+    },
+    "registrant": {
+      "firstname": "John",
+      "lastname": "Doe",
+      "company": "Example Inc.",
+      "address1": "123 Main Street",
+      "address2": "Suite 400",
+      "suburb": "Mamelodi",
+      "city": "Pretoria",
+      "state": "Gauteng",
+      "zip": "0122",
+      "country": "za",
+      "email": "john.doe@example.com",
+      "phone": "+27000000000",
+      "fax": ""
+    },
+    "tech": {
+      "firstname": "John",
+      "lastname": "Doe",
+      "company": "Example Inc.",
+      "address1": "123 Main Street",
+      "address2": "Suite 400",
+      "suburb": "Mamelodi",
+      "city": "Pretoria",
+      "state": "Gauteng",
+      "zip": "0122",
+      "country": "za",
+      "email": "john.doe@example.com",
+      "phone": "+27000000000",
+      "fax": ""
+    }
+  }
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=register&domain=ytttbetguys.co.za&years=1&testmode=true&contacts%5Badmin%5D%5Bfirstname%5D=John&contacts%5Badmin%5D%5Blastname%5D=Doe&contacts%5Badmin%5D%5Bcompany%5D=Example+Inc.&contacts%5Badmin%5D%5Baddress1%5D=123+Main+Street&contacts%5Badmin%5D%5Baddress2%5D=Suite+400&contacts%5Badmin%5D%5Bsuburb%5D=Mamelodi&contacts%5Badmin%5D%5Bcity%5D=Pretoria&contacts%5Badmin%5D%5Bstate%5D=Gauteng&contacts%5Badmin%5D%5Bzip%5D=0122&contacts%5Badmin%5D%5Bcountry%5D=za&contacts%5Badmin%5D%5Bemail%5D=john.doe%40example.com&contacts%5Badmin%5D%5Bphone%5D=%2B27000000000&contacts%5Badmin%5D%5Bfax%5D=&contacts%5Bbilling%5D%5Bfirstname%5D=John&contacts%5Bbilling%5D%5Blastname%5D=Doe&contacts%5Bbilling%5D%5Bcompany%5D=Example+Inc.&contacts%5Bbilling%5D%5Baddress1%5D=123+Main+Street&contacts%5Bbilling%5D%5Baddress2%5D=Suite+400&contacts%5Bbilling%5D%5Bsuburb%5D=Mamelodi&contacts%5Bbilling%5D%5Bcity%5D=Pretoria&contacts%5Bbilling%5D%5Bstate%5D=Gauteng&contacts%5Bbilling%5D%5Bzip%5D=0122&contacts%5Bbilling%5D%5Bcountry%5D=za&contacts%5Bbilling%5D%5Bemail%5D=john.doe%40example.com&contacts%5Bbilling%5D%5Bphone%5D=%2B27000000000&contacts%5Bbilling%5D%5Bfax%5D=&contacts%5Bregistrant%5D%5Bfirstname%5D=John&contacts%5Bregistrant%5D%5Blastname%5D=Doe&contacts%5Bregistrant%5D%5Bcompany%5D=Example+Inc.&contacts%5Bregistrant%5D%5Baddress1%5D=123+Main+Street&contacts%5Bregistrant%5D%5Baddress2%5D=Suite+400&contacts%5Bregistrant%5D%5Bsuburb%5D=Mamelodi&contacts%5Bregistrant%5D%5Bcity%5D=Pretoria&contacts%5Bregistrant%5D%5Bstate%5D=Gauteng&contacts%5Bregistrant%5D%5Bzip%5D=0122&contacts%5Bregistrant%5D%5Bcountry%5D=za&contacts%5Bregistrant%5D%5Bemail%5D=john.doe%40example.com&contacts%5Bregistrant%5D%5Bphone%5D=%2B27000000000&contacts%5Bregistrant%5D%5Bfax%5D=&contacts%5Btech%5D%5Bfirstname%5D=John&contacts%5Btech%5D%5Blastname%5D=Doe&contacts%5Btech%5D%5Bcompany%5D=Example+Inc.&contacts%5Btech%5D%5Baddress1%5D=123+Main+Street&contacts%5Btech%5D%5Baddress2%5D=Suite+400&contacts%5Btech%5D%5Bsuburb%5D=Mamelodi&contacts%5Btech%5D%5Bcity%5D=Pretoria&contacts%5Btech%5D%5Bstate%5D=Gauteng&contacts%5Btech%5D%5Bzip%5D=0122&contacts%5Btech%5D%5Bcountry%5D=za&contacts%5Btech%5D%5Bemail%5D=john.doe%40example.com&contacts%5Btech%5D%5Bphone%5D=%2B27000000000&contacts%5Btech%5D%5Bfax%5D=
@@ -238,7 +359,16 @@ Action: `pricing`.
 | `endpoint` | `domains` |
 | `action` | `pricing` |
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "pricing"
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=pricing
@@ -428,7 +558,19 @@ Action: `renew`.
 
 **Caution:** This operation may change registry state or incur charges. Confirm test-mode behavior before executing.
 
-### Form payload
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "renew",
+  "domain": "ytttbetguys.co.za",
+  "years": 1,
+  "testmode": 1
+}
+```
+
+### Key=value payload (URL-encoded)
 
 ```text
 endpoint=domains&action=renew&domain=ytttbetguys.co.za&years=1&testmode=1
@@ -449,3 +591,51 @@ endpoint=domains&action=renew&domain=ytttbetguys.co.za&years=1&testmode=1
 
 [PHP example](../examples/php/renew.php) · [cURL example](../examples/curl/renew.sh)
 
+
+## Transfer domain
+
+Request a domain transfer using `action=transfer`. The `eppkey` parameter contains the transfer authorisation (EPP/Auth) code. For `.co.za`, `.org.za`, `.net.za` and `.web.za`, a transfer code is not required; send an empty string. For other TLDs, check the `requires_eppkey` field from domain search; exact requirements for other TLDs have not been confirmed.
+
+| Parameter | Value / type | Requirement |
+|---|---|---|
+| `endpoint` | `domains` | Required |
+| `action` | `transfer` | Required |
+| `domain` | Domain name | Required |
+| `eppkey` | String | Conditional; empty for the four TLDs above |
+| `testmode` | `true` | Supplied example; default and behavior unverified |
+
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "transfer",
+  "domain": "xiigroup.co.za",
+  "eppkey": "",
+  "testmode": true
+}
+```
+
+### Key=value payload (URL-encoded)
+
+```text
+endpoint=domains&action=transfer&domain=xiigroup.co.za&eppkey=&testmode=true
+```
+
+### Error response: already managed by requester
+
+```json
+{
+  "status": "error",
+  "microtime": 0.6229760646820068,
+  "messages_count": 2,
+  "messages": [
+    "Object is not eligible for transfer",
+    "Cannot transfer domain, requester is already owner/reseller, Domain: 'xiigroup.co.za', Owner: 'example-reseller'"
+  ]
+}
+```
+
+The owner identifier is anonymized for public documentation. Check `status` and process all entries in `messages`. Do not retry an already-managed domain blindly. A successful transfer response and transfer completion workflow have not yet been supplied. Confirm test-mode behavior before submitting any transfer request.
+
+Examples: [PHP](../examples/php/transfer.php) · [cURL](../examples/curl/transfer.sh).
