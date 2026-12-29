@@ -56,4 +56,4 @@ curl --user "$UPSTREAMOS_USERNAME:$UPSTREAMOS_PASSWORD" \
 
 Use environment variables for credentials. Never commit secrets. Test-mode behavior for mutations must be confirmed before running them.
 
-The Domains reference includes search, multi-SLD search, registration, renewal, nameserver updates, deletion, pricing and transfers.
+The Domains reference includes search, multi-SLD search, registration, renewal, transfer, transfer lock/unlock, domain information, nameserver updates, deletion and pricing. Each documented operation includes a JSON payload and its URL-encoded key=value equivalent.

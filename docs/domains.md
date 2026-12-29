@@ -639,3 +639,142 @@ endpoint=domains&action=transfer&domain=xiigroup.co.za&eppkey=&testmode=true
 The owner identifier is anonymized for public documentation. Check `status` and process all entries in `messages`. Do not retry an already-managed domain blindly. A successful transfer response and transfer completion workflow have not yet been supplied. Confirm test-mode behavior before submitting any transfer request.
 
 Examples: [PHP](../examples/php/transfer.php) · [cURL](../examples/curl/transfer.sh).
+
+## Domain information
+
+Retrieve information for a domain, including its status, registrar identifiers, contact IDs, lifecycle dates, nameservers and auto-renewal setting.
+
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "info",
+  "testmode": false,
+  "domain": "xiigroup.co.za"
+}
+```
+
+### Key=value payload (URL-encoded)
+
+```text
+endpoint=domains&action=info&testmode=false&domain=xiigroup.co.za
+```
+
+### Example response
+
+```json
+{
+  "status": "success",
+  "microtime": 0.1986229419708252,
+  "results_count": 7,
+  "results": {
+    "id": 1,
+    "status": "inactive,clientTransferProhibited,pendingDelete",
+    "registrars": {
+      "current": "proactivtr2wha",
+      "creating": "proactivtr2wha",
+      "updating": "proactivtr2wha"
+    },
+    "contacts": {
+      "registrant": "C-899-08176403",
+      "admin": "C-899-08176403",
+      "tech": "C-899-08176403",
+      "billing": "C-899-08176403"
+    },
+    "dates": {
+      "created": "2025-12-24T07:42:51Z",
+      "updated": "2026-12-29T07:45:09Z",
+      "expiry": "2026-12-24T07:42:51Z",
+      "transfered": ""
+    },
+    "nameservers": {
+      "1": "ns1.cpns.host",
+      "2": "ns2.cpns.zone",
+      "3": "ns3.cpns.host",
+      "4": "ns4.cpns.zone"
+    },
+    "autorenew": "false"
+  }
+}
+```
+
+The response uses the field name `transfered` exactly as returned by the API. The `status` value is a comma-separated string of status flags. `autorenew` is represented as a string in this example, not a JSON boolean. Treat dates as UTC timestamps because the supplied values end in `Z`. Contact values are identifiers, not the contact's full personal details.
+
+[PHP example](../examples/php/info.php) · [cURL example](../examples/curl/info.sh)
+
+## Transfer unlock
+
+Request that the domain's transfer lock be removed. The supplied response indicates that a registry update is pending; it does not prove that the domain is already unlocked.
+
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "transfer_unlock",
+  "testmode": false,
+  "domain": "xiigroup.co.za"
+}
+```
+
+### Key=value payload (URL-encoded)
+
+```text
+endpoint=domains&action=transfer_unlock&testmode=false&domain=xiigroup.co.za
+```
+
+### Example response
+
+```json
+{
+  "status": "success",
+  "microtime": 0.23162412643432617,
+  "results_count": 1,
+  "results": [
+    "Domain update action 'PendingUpdate' pending"
+  ]
+}
+```
+
+A successful API response here means the update action was accepted/pended. Verify the resulting domain status with `action=info` before assuming the transfer lock has been removed.
+
+[PHP example](../examples/php/transfer-unlock.php) · [cURL example](../examples/curl/transfer-unlock.sh)
+
+## Transfer lock
+
+Request that the domain's transfer lock be enabled. The supplied response indicates that a registry update is pending; it does not prove that the domain is already locked.
+
+### JSON payload
+
+```json
+{
+  "endpoint": "domains",
+  "action": "transfer_lock",
+  "testmode": false,
+  "domain": "xiigroup.co.za"
+}
+```
+
+### Key=value payload (URL-encoded)
+
+```text
+endpoint=domains&action=transfer_lock&testmode=false&domain=xiigroup.co.za
+```
+
+### Example response
+
+```json
+{
+  "status": "success",
+  "microtime": 0.23162412643432617,
+  "results_count": 1,
+  "results": [
+    "Domain update action 'PendingUpdate' pending"
+  ]
+}
+```
+
+A successful API response here means the update action was accepted/pended. Verify the resulting domain status with `action=info` before assuming the transfer lock has been enabled.
+
+[PHP example](../examples/php/transfer-lock.php) · [cURL example](../examples/curl/transfer-lock.sh)
