@@ -10,3 +10,4 @@ Domain information is read-only. Transfer lock and unlock scripts are state-chan
 ## Hosting
 
 - `hosting-create.php` – create a hosting plan (`shared`, `saas`, `email` or `vps`).
+- `hosting-delete.php` – schedule cancellation using the hosting ID returned by create; guarded by `ALLOW_MUTATION=yes`.
