@@ -10,4 +10,5 @@ Domain information is read-only. Transfer lock and unlock scripts are state-chan
 ## Hosting
 
 - `hosting-create.php` – create hosting (`shared`, `saas`, `email` or `vps`).
+- `hosting-change.php` – schedule a change to the package name for an existing hosting ID; guarded by `ALLOW_MUTATION=yes`.
 - `hosting-delete.php` – schedule cancellation using the hosting ID returned by create; guarded by `ALLOW_MUTATION=yes`.

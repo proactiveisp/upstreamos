@@ -3,7 +3,7 @@
 
 > **Common parameters:** `uid`, `testmode` and `debug` are optional across all endpoints. See [Authentication and common parameters](authentication.md#common-optional-parameters) for their behavior and [Responses and errors](responses.md) for debug-dependent response formats.
 
-The Hosting API uses `endpoint=hosting`. This reference documents the `create` and `delete` actions from the supplied requests and responses. Additional hosting actions can be added as their payloads and responses become available.
+The Hosting API uses `endpoint=hosting`. This reference documents the `create`, `delete` and `change` actions from the supplied requests and responses. Additional hosting actions can be added as their payloads and responses become available.
 
 ## Create hosting
 
@@ -131,3 +131,58 @@ endpoint=hosting&action=delete&id=170852311&testmode=true&debug=true&date=today
 The response confirms that cancellation was **scheduled**. It does not say that the package was immediately terminated. The supplied example uses `date=today`; `date=month_end` schedules cancellation for month-end. If `date` is omitted, it defaults to `today`.
 
 [PHP example](../examples/php/hosting-delete.php) · [cURL example](../examples/curl/hosting-delete.sh)
+
+
+## Change hosting package
+
+Schedules a change to the hosting package associated with an existing hosting ID. The `id` is the `results.id` returned when the hosting was created; `name` is the name of the destination package.
+
+**Action:** `change`  
+**Endpoint:** `hosting`
+
+### Parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---:|---|
+| `endpoint` | string | Yes | Must be `hosting`. |
+| `action` | string | Yes | Must be `change`. |
+| `id` | string | Yes | Hosting ID returned by the create action. |
+| `name` | string | Yes | Name of the hosting package to change to, e.g. `standard`. |
+| `testmode` | boolean/string | No | Optional test-mode flag; defaults to `false`. |
+| `debug` | boolean/string | No | Optional diagnostic response flag. |
+
+### JSON payload
+
+```json
+{
+  "endpoint": "hosting",
+  "action": "change",
+  "id": "911649495",
+  "name": "standard",
+  "testmode": true,
+  "debug": true
+}
+```
+
+### Key=value payload (URL-encoded)
+
+```text
+endpoint=hosting&action=change&id=911649495&name=standard&testmode=true&debug=true
+```
+
+### Example response
+
+```json
+{
+  "status": "success",
+  "microtime": 0.2509160041809082,
+  "results_count": 1,
+  "results": [
+    "Scheduled for change on 2026-12-30 21:41:30."
+  ]
+}
+```
+
+The response confirms that the package change was **scheduled** for the reported date and time; it does not confirm that the change has already completed. The supplied example uses `testmode=true`.
+
+[PHP example](../examples/php/hosting-change.php) · [cURL example](../examples/curl/hosting-change.sh)

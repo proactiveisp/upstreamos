@@ -17,7 +17,7 @@ Developer reference for the UpstreamOS platform.
 | [wallet](docs/wallet.md) | Pending API details |
 | [vouchers](docs/vouchers.md) | Pending API details |
 | [domains](docs/domains.md) | Initial reference available |
-| [hosting](docs/hosting.md) | Create hosting and delete hosting actions documented |
+| [hosting](docs/hosting.md) | Create, delete and change hosting actions documented |
 | [network](docs/network.md) | Pending API details |
 | [services](docs/services.md) | Pending API details |
 | [orders](docs/orders.md) | Pending API details |
@@ -57,7 +57,7 @@ curl --user "$UPSTREAMOS_USERNAME:$UPSTREAMOS_PASSWORD" \
 
 Use environment variables for credentials. Never commit secrets. Test-mode behavior for mutations must be confirmed before running them.
 
-The Domains reference includes search, multi-SLD search, registration, renewal, transfer, transfer lock/unlock, domain information, nameserver updates, deletion and pricing. The Hosting reference includes create and delete actions. Each documented operation includes a JSON payload and its URL-encoded key=value equivalent.
+The Domains reference includes search, multi-SLD search, registration, renewal, transfer, transfer lock/unlock, domain information, nameserver updates, deletion and pricing. The Hosting reference includes create, delete and package change actions. Each documented operation includes a JSON payload and its URL-encoded key=value equivalent.
 
 
 ## Common optional parameters
