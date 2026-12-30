@@ -5,3 +5,8 @@ Set credentials in environment variables and run `bash examples/curl/search.sh`.
 For transfer examples, set `UPSTREAMOS_DOMAIN` and optionally `UPSTREAMOS_EPPKEY` (empty when not required). Never commit transfer codes.
 
 Domain information is read-only. Transfer lock and unlock scripts are state-changing operations and require `ALLOW_MUTATION=yes`; both use `testmode=false` as in the supplied examples. Verify the result using the domain info action.
+
+
+## Hosting
+
+- `hosting-create.sh` – create a hosting plan (`shared`, `saas`, `email` or `vps`).
