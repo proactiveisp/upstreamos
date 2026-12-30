@@ -17,7 +17,7 @@ Developer reference for the UpstreamOS platform.
 | [wallet](docs/wallet.md) | Pending API details |
 | [vouchers](docs/vouchers.md) | Pending API details |
 | [domains](docs/domains.md) | Initial reference available |
-| [hosting](docs/hosting.md) | Create and delete hosting plans documented |
+| [hosting](docs/hosting.md) | Create hosting and delete hosting actions documented |
 | [network](docs/network.md) | Pending API details |
 | [services](docs/services.md) | Pending API details |
 | [orders](docs/orders.md) | Pending API details |

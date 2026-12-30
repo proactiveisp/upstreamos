@@ -5,7 +5,7 @@
 
 The Hosting API uses `endpoint=hosting`. This reference documents the `create` and `delete` actions from the supplied requests and responses. Additional hosting actions can be added as their payloads and responses become available.
 
-## Create hosting plan
+## Create hosting
 
 Creates a hosting plan for the specified domain.
 
@@ -34,14 +34,14 @@ Creates a hosting plan for the specified domain.
   "name": "basic",
   "type": "shared",
   "testmode": true,
-  "uid": "1234567890"
+  "uid": "YOUR_USER_ID"
 }
 ```
 
 ### Key=value payload (URL-encoded)
 
 ```text
-endpoint=hosting&action=create&domain=yvvtttbetguys.co.za&name=basic&type=shared&testmode=true&uid=7594813266
+endpoint=hosting&action=create&domain=yvvtttbetguys.co.za&name=basic&type=shared&testmode=true&uid=YOUR_USER_ID
 ```
 
 ### Example response
@@ -49,7 +49,7 @@ endpoint=hosting&action=create&domain=yvvtttbetguys.co.za&name=basic&type=shared
 ```json
 {
   "status": "success",
-  "microtime": 21.05856204032898,
+  "microtime": 23.418494939804077,
   "results_count": 4,
   "results": {
     "id": "170852311",
@@ -76,7 +76,7 @@ The returned `results.id` (`170852311` in the example) identifies the created ho
 | `vps` | Virtual private server hosting |
 
 
-## Delete hosting plan
+## Delete hosting
 
 Schedules a hosting package for cancellation. The `id` must be the hosting ID returned by the `create` action (`results.id`), not the package number in `results.package`.
 
@@ -123,7 +123,7 @@ endpoint=hosting&action=delete&id=170852311&testmode=true&debug=true&date=today
   "microtime": 0.2571589946746826,
   "results_count": 1,
   "results": [
-    "Package scheduled for cancellation on 2026-12-30 19:07:45."
+    "Scheduled for cancellation on 2026-12-30 19:07:45."
   ]
 }
 ```
