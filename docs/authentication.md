@@ -4,22 +4,87 @@ POST to `https://api.proactiveisp.com/` using HTTP Basic authentication and `app
 
 Set `UPSTREAMOS_USERNAME` and `UPSTREAMOS_PASSWORD` in your environment. Never place credentials in URLs.
 
-## Common optional parameters
+## Common optional parameters (all endpoints)
 
-### `uid`
+The following parameters are optional and can be used with **every API endpoint**. They are independent of the endpoint-specific `action` and payload fields.
 
-`uid` is optional across all endpoints. If supplied, the operation posts to or retrieves data for the user associated with that UID. If omitted, the API uses the main account. The parameter's exact validation rules and accepted UID format have not been provided.
+### `uid` — account context
 
-### `testmode`
+`uid` is optional across the entire API. If supplied, the operation posts data to or retrieves data for the user associated with that UID. If omitted, the API uses the main account. The exact validation rules and accepted UID format have not been provided.
 
-`testmode` is optional across all endpoints and defaults to `false` when omitted. The documented values are:
+### `testmode` — test execution
+
+`testmode` is optional across the entire API and defaults to `false` when omitted.
 
 | Value | Meaning |
 |---|---|
 | `true` or `1` | Enable test mode |
 | `false` or `0` | Disable test mode |
+| Omitted | Defaults to `false` |
 
-Send literal strings in URL-encoded requests rather than relying on PHP boolean serialization. Test-mode isolation guarantees have not been supplied, so confirm behavior before relying on it to prevent billing, provisioning, or registry changes.
+### `debug` — response diagnostics
+
+`debug` is optional across the entire API. The supplied examples show that it affects the shape of an error response:
+
+| Value | Observed response style |
+|---|---|
+| `true` or `1` | Structured response object containing fields such as `status`, `microtime`, `messages_count` and `messages` |
+| `false` or `0` | A JSON array containing the error message string(s) |
+| Omitted | Optional; default behavior has not been confirmed |
+
+Example request with debugging enabled:
+
+```json
+{
+  "endpoint": "hosting",
+  "action": "create",
+  "domain": "yvvtttbetguys.co.za",
+  "name": "basic",
+  "type": "shared",
+  "uid": "7594813266",
+  "testmode": true,
+  "debug": true
+}
+```
+
+Key=value equivalent:
+
+```text
+endpoint=hosting&action=create&domain=yvvtttbetguys.co.za&name=basic&type=shared&uid=7594813266&testmode=true&debug=true
+```
+
+Observed error response when `debug=true` (or `1`):
+
+```json
+{
+  "status": "error",
+  "microtime": 0.3377711772918701,
+  "messages_count": 1,
+  "messages": [
+    "(XID 868gdg) The domain \"yvvtttbetguys.co.za\" already exists in the userdata."
+  ]
+}
+```
+
+Observed error response when `debug=false` (or `0`):
+
+```json
+[
+  "(XID eyhv4x) The domain \"yvvtttbetguys.co.za\" already exists in the userdata."
+]
+```
+
+The XID values are example diagnostic identifiers and will vary. The examples establish a difference in response shape; they do not establish that `debug` changes whether an operation succeeds. Client code should tolerate both an object-style response and an array-style response when debug settings may vary.
+
+### Combining common parameters
+
+All three parameters can be supplied together, independently of the endpoint:
+
+```text
+endpoint=hosting&action=create&domain=example.co.za&name=basic&type=shared&uid=7594813266&testmode=1&debug=1
+```
+
+Omit any common parameter that is not needed. Do not send an empty `uid` unless the API specifically requires it.
 
 ## Payload representations
 

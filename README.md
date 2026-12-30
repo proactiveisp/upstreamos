@@ -60,8 +60,12 @@ Use environment variables for credentials. Never commit secrets. Test-mode behav
 The Domains reference includes search, multi-SLD search, registration, renewal, transfer, transfer lock/unlock, domain information, nameserver updates, deletion and pricing. Each documented operation includes a JSON payload and its URL-encoded key=value equivalent.
 
 
-## Account selection and test mode
+## Common optional parameters
 
-The optional `uid` parameter can be used with any endpoint. When supplied, the API operation is associated with the user identified by that UID; when omitted, the main account is used. The optional `testmode` parameter defaults to `false`. Use `true` or `1` to enable test mode and `false` or `0` to disable it.
+`uid`, `testmode` and `debug` are optional across **all endpoints**:
 
-See [Authentication and common parameters](docs/authentication.md#common-optional-parameters) for details.
+- `uid`: selects the associated user account; if omitted, the main account is used.
+- `testmode`: defaults to `false`; use `true`/`1` to enable or `false`/`0` to disable.
+- `debug`: controls diagnostic response formatting. Supplied examples show structured error objects with `true`/`1` and JSON message arrays with `false`/`0`. The default when omitted has not been confirmed.
+
+See [Authentication and common parameters](docs/authentication.md#common-optional-parameters) and [Responses and errors](docs/responses.md) for examples and handling guidance.

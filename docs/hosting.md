@@ -1,5 +1,8 @@
 # Hosting API
 
+
+> **Common parameters:** `uid`, `testmode` and `debug` are optional across all endpoints. See [Authentication and common parameters](authentication.md#common-optional-parameters) for their behavior and [Responses and errors](responses.md) for debug-dependent response formats.
+
 The Hosting API uses `endpoint=hosting`. This reference currently documents the `create` action based on the supplied working request and response. Other hosting actions have not yet been provided.
 
 ## Create hosting plan

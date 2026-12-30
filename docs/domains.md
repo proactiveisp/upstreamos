@@ -1,5 +1,8 @@
 # Domains API
 
+
+> **Common parameters:** `uid`, `testmode` and `debug` are optional across all endpoints. See [Authentication and common parameters](authentication.md#common-optional-parameters) for their behavior and [Responses and errors](responses.md) for debug-dependent response formats.
+
 Endpoint: `domains`. All requests below use POST form encoding and [Basic authentication](authentication.md). Examples are supplied API responses, not live tests. Prices are illustrative, not guaranteed current. JSON payloads describe request data; raw JSON request bodies are not confirmed supported. Send the corresponding URL-encoded key=value payload. Serialize boolean testmode values as literal `true` or `false` to match the examples, not PHP’s default boolean conversion. Numeric flags are retained where supplied.
 
 ## Single domain search
