@@ -8,4 +8,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode 'ns1=ns1.cpns.host' \
   --data-urlencode 'ns2=ns2.cpns.zone' \
   --data-urlencode 'testmode=0' \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

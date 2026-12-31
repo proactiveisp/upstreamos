@@ -6,4 +6,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode 'testmode=true' \
   --data-urlencode 'sld=xiigroupp,texaus' \
   --data-urlencode 'tld=co.za' \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

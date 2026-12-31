@@ -1,8 +1,46 @@
 # Authentication
 
-POST to `https://api.proactiveisp.com/` using HTTP Basic authentication and `application/x-www-form-urlencoded; charset=utf-8`. Encode nested fields using bracket notation. Use HTTPS with certificate verification enabled. The supplied client uses a 60-second connection and request timeout.
+POST to `https://za.proactiveisp.com/api/` using HTTP Basic authentication and `application/x-www-form-urlencoded; charset=utf-8`. Encode nested fields using bracket notation. Use HTTPS with certificate verification enabled. The supplied client uses a 60-second connection and request timeout.
 
 Set `UPSTREAMOS_USERNAME` and `UPSTREAMOS_PASSWORD` in your environment. Never place credentials in URLs.
+
+
+## Country-based API URL and version selection
+
+The API uses a country-specific base URL. Replace `za` with the ISO country code for another country onboarded on UpstreamOS. For South Africa, the base URL is:
+
+```text
+https://za.proactiveisp.com/api/
+```
+
+You can select an explicit API version in the URL by appending the version path, including the leading `v`:
+
+```text
+https://za.proactiveisp.com/api/v1.0/
+```
+
+Alternatively, keep the base URL and send the `HTTP_API_VERSION` HTTP header. The header value is the version number **without** the leading `v`:
+
+```http
+HTTP_API_VERSION: 1.0
+```
+
+If no version is specified in either the URL or the header, the API uses the latest available version. When using a versioned URL, the URL form is explicit; when using the header, send the version as shown above.
+
+### PHP client version selection
+
+The included `pisp` client defaults to the latest API version. To pin a version using the header, set `apiVersion` to the version number without `v`:
+
+```php
+$api = new pisp(getenv('UPSTREAMOS_USERNAME'), getenv('UPSTREAMOS_PASSWORD'));
+$api->apiVersion = '1.0'; // Sends HTTP_API_VERSION: 1.0
+```
+
+To select a version through the URL instead, set the URL explicitly:
+
+```php
+$api->url = 'https://za.proactiveisp.com/api/v1.0/';
+```
 
 ## Common optional parameters (all endpoints)
 

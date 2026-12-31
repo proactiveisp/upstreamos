@@ -18,4 +18,4 @@ curl --fail-with-body --silent --show-error \
   --data-urlencode 'testmode=true' \
   --data-urlencode 'debug=true' \
   --data-urlencode 'date=today' \
-  'https://api.proactiveisp.com/'
+  'https://za.proactiveisp.com/api/'

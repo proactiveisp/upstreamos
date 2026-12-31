@@ -7,4 +7,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode "domain=${UPSTREAMOS_DOMAIN:?}" \
   --data-urlencode "eppkey=${UPSTREAMOS_EPPKEY:-}" \
   --data-urlencode 'testmode=true' \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

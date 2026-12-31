@@ -5,4 +5,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode 'action=search' \
   --data-urlencode 'testmode=false' \
   --data-urlencode 'domain=xiigroupp.co.za' \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

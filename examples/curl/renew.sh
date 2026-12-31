@@ -7,4 +7,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode 'domain=ytttbetguys.co.za' \
   --data-urlencode 'years=1' \
   --data-urlencode 'testmode=1' \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

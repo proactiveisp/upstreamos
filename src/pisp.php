@@ -2,10 +2,11 @@
 class pisp{
 	public $url;
 	public $payload;
+	public $apiVersion = null;
 	private $authentication;
 	
 	public function __construct($user=null, $pass=null){
-		$this->url = "https://api.proactiveisp.com/";
+		$this->url = "https://za.proactiveisp.com/api/";
 		$this->payload = [];
 		$this->authentication = "$user:$pass";
 	}
@@ -37,7 +38,10 @@ class pisp{
 			CURLOPT_SSL_VERIFYHOST => 2,
 			CURLOPT_SSL_VERIFYPEER => true,
 			CURLOPT_CUSTOMREQUEST => "POST",
-			CURLOPT_HTTPHEADER => array("Content-Type: application/x-www-form-urlencoded; charset=utf-8","Content-Length: ".strlen($this->payload)),
+			CURLOPT_HTTPHEADER => array_merge(
+				array("Content-Type: application/x-www-form-urlencoded; charset=utf-8", "Content-Length: ".strlen($this->payload)),
+				$this->apiVersion !== null && $this->apiVersion !== "" ? array("HTTP_API_VERSION: ".ltrim((string)$this->apiVersion, "vV")) : array()
+			),
 			CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
 			CURLOPT_USERPWD => $this->authentication,
 			CURLOPT_POSTFIELDS => $this->payload,

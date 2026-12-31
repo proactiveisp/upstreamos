@@ -59,4 +59,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode 'contacts[tech][email]=john.doe@example.com' \
   --data-urlencode 'contacts[tech][phone]=+27000000000' \
   --data-urlencode 'contacts[tech][fax]=' \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

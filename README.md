@@ -2,6 +2,12 @@
 
 Developer reference for the UpstreamOS platform.
 
+## API URL and versioning
+
+The API URL is country-based. Replace `za` with the ISO country code for any country onboarded on UpstreamOS. The South African base URL is `https://za.proactiveisp.com/api/`.
+
+To pin a version, use a versioned URL such as `https://za.proactiveisp.com/api/v1.0/`, or send the `HTTP_API_VERSION: 1.0` header (the header value omits the leading `v`). If no version is specified, the latest API version is used. See [Authentication and versioning](docs/authentication.md).
+
 ## Getting started
 
 - [Authentication and requests](docs/authentication.md)
@@ -52,7 +58,7 @@ curl --user "$UPSTREAMOS_USERNAME:$UPSTREAMOS_PASSWORD" \
   --data-urlencode "action=search" \
   --data-urlencode "testmode=true" \
   --data-urlencode "domain=example.co.za" \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/
 ```
 
 Use environment variables for credentials. Never commit secrets. Test-mode behavior for mutations must be confirmed before running them.

@@ -13,4 +13,4 @@ curl --fail-with-body --silent --show-error \
   --data-urlencode 'type=shared' \
   --data-urlencode 'testmode=true' \
   --data-urlencode 'uid=1234567890' \
-  'https://api.proactiveisp.com/'
+  'https://za.proactiveisp.com/api/'

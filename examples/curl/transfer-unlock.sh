@@ -6,4 +6,4 @@ curl --user "${UPSTREAMOS_USERNAME:?}:${UPSTREAMOS_PASSWORD:?}" \
   --data-urlencode 'action=transfer_unlock' \
   --data-urlencode 'testmode=false' \
   --data-urlencode "domain=${UPSTREAMOS_DOMAIN:?}" \
-  https://api.proactiveisp.com/
+  https://za.proactiveisp.com/api/

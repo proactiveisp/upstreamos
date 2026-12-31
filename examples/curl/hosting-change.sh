@@ -19,4 +19,4 @@ curl --fail-with-body --silent --show-error \
   --data-urlencode "name=$UPSTREAMOS_HOSTING_PACKAGE" \
   --data-urlencode 'testmode=true' \
   --data-urlencode 'debug=true' \
-  'https://api.proactiveisp.com/'
+  'https://za.proactiveisp.com/api/'
